@@ -1,0 +1,336 @@
+<div class="app">
+  <div class="header">
+    <div class="header-icon">🍽️</div>
+    <h1>Popote</h1>
+    <p>Votre assistant cuisine du quotidien — 547 recettes</p>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPage('planner',this)">🪄 Planificateur</button>
+    <button class="nav-btn" onclick="showPage('catalog',this)">📖 Catalogue</button>
+    <button class="nav-btn" onclick="showPage('discovery',this)">✨ Découverte</button>
+    <button class="nav-btn" onclick="showPage('guide',this)">❓ Guide</button>
+  </div>
+
+  <!-- PLANNER PAGE -->
+  <div class="page active" id="page-planner">
+  <div class="section">
+    <div class="section-title"><span>👤</span> Profil & Régime</div>
+    <div class="form-row">
+      <div class="form-group"><label>Nombre de personnes</label><div class="num-ctrl"><button class="num-btn" onclick="adj('people',-1)">−</button><span class="num-val" id="people-v">2</span><button class="num-btn" onclick="adj('people',1)">+</button></div></div>
+      <div class="form-group"><label>Nombre de jours</label><div class="num-ctrl"><button class="num-btn" onclick="adj('days',-1)">−</button><span class="num-val" id="days-v">7</span><button class="num-btn" onclick="adj('days',1)">+</button></div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Budget</label><select id="budget"><option value="999" selected>Peu importe</option><option value="économique">Économique</option><option value="modéré">Modéré</option><option value="confort">Confort</option></select></div>
+      <div class="form-group"><label>Jour de départ</label><select id="start-day"><option value="0" selected>Lundi</option><option value="1">Mardi</option><option value="2">Mercredi</option><option value="3">Jeudi</option><option value="4">Vendredi</option><option value="5">Samedi</option><option value="6">Dimanche</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>🗓️ Mois (produits de saison)</label><select id="month"><option value="-1">Aucun (pas de filtre saison)</option><option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option><option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option><option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option><option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option></select></div>
+      <div class="form-group"></div>
+    </div>
+    <div class="form-group"><label>Régime alimentaire</label><div class="pills">
+      <div class="pill"><input type="checkbox" id="d-omni" checked><label for="d-omni">Omnivore</label></div>
+      <div class="pill"><input type="checkbox" id="d-veg"><label for="d-veg">Végétarien</label></div>
+      <div class="pill"><input type="checkbox" id="d-vegan"><label for="d-vegan">Végan</label></div>
+      <div class="pill"><input type="checkbox" id="d-sg"><label for="d-sg">Sans gluten</label></div>
+    </div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span>⚠️</span> Allergies & Intolérances</div>
+    <div class="form-group"><label>Ajouter vos allergies</label><div class="tag-box" id="al-box" onclick="this.querySelector('input').focus()"><input type="text" class="tag-in" id="al-in" placeholder="Ex: arachides, lactose…" onkeydown="tagK(event,'al','allergen')"></div><div class="hint">Appuyez sur Entrée pour ajouter</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span>🥕</span> Ingrédients disponibles</div>
+    <div class="form-group"><label>Ce que j'ai déjà dans mon frigo / placard</label><div class="tag-box" id="ig-box" onclick="this.querySelector('input').focus()"><input type="text" class="tag-in" id="ig-in" placeholder="Ex: poulet, riz, tomates…" onkeydown="tagK(event,'ig','ingredient')"></div><div class="hint">Appuyez sur Entrée pour ajouter</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span>✨</span> Envies & Préférences</div>
+    <div class="form-group"><label>Cuisines favorites</label><div class="checks">
+      <div class="chk"><input type="checkbox" id="c-fr"><label for="c-fr">🇫🇷 Française</label></div>
+      <div class="chk"><input type="checkbox" id="c-it"><label for="c-it">🇮🇹 Italienne</label></div>
+      <div class="chk"><input type="checkbox" id="c-as"><label for="c-as">🌏 Asiatique</label></div>
+      <div class="chk"><input type="checkbox" id="c-mx"><label for="c-mx">🇲🇽 Mexicaine</label></div>
+      <div class="chk"><input type="checkbox" id="c-me"><label for="c-me">🫒 Méditerranéenne</label></div>
+      <div class="chk"><input type="checkbox" id="c-in"><label for="c-in">🇮🇳 Indienne</label></div>
+      <div class="chk"><input type="checkbox" id="c-us"><label for="c-us">🇺🇸 Américaine</label></div>
+      <div class="chk"><input type="checkbox" id="c-mo"><label for="c-mo">🧆 Moyen-Orient</label></div>
+      <div class="chk"><input type="checkbox" id="c-cl"><label for="c-cl">🍟 Classiques & Belge</label></div>
+      <div class="chk"><input type="checkbox" id="c-fav"><label for="c-fav" style="border-color:#e74c3c20">❤️ Mes favoris</label></div>
+    </div></div>
+    <div class="form-row">
+      <div class="form-group"><label>Temps max / repas</label><select id="cook-time"><option value="999" selected>Peu importe</option><option value="15">Express (15 min)</option><option value="30">Rapide (30 min)</option><option value="60">Normal (1h)</option></select></div>
+      <div class="form-group"><label>Repas par jour</label><div class="checks" style="grid-template-columns:1fr 1fr 1fr"><div class="chk"><input type="checkbox" id="m-dej" checked><label for="m-dej">Dîner</label></div><div class="chk"><input type="checkbox" id="m-din" checked><label for="m-din">Souper</label></div><div class="chk"><input type="checkbox" id="m-gou"><label for="m-gou">Goûter</label></div></div></div>
+    </div>
+  </div>
+  <button class="gen-btn" onclick="generate()">🪄 Générer mon menu</button>
+  <div id="results"></div>
+  </div><!-- end page-planner -->
+
+  <!-- CATALOG PAGE -->
+  <div class="page" id="page-catalog">
+    <div class="section">
+      <div class="section-title"><span>📖</span> Catalogue des recettes</div>
+      <!-- Search -->
+      <div class="form-group">
+        <label>🔍 Recherche libre</label>
+        <input type="text" id="cat-search" placeholder="Nom de recette, ingrédient, description…" oninput="catPage=0;renderCatalog()">
+      </div>
+      <!-- Filters row 1 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>🍳 Cuisine</label>
+          <select id="cat-cuisine" onchange="catPage=0;renderCatalog()">
+            <option value="">Toutes les cuisines</option>
+            <option value="Française">🇫🇷 Française</option>
+            <option value="Italienne">🇮🇹 Italienne</option>
+            <option value="Asiatique">🌏 Asiatique</option>
+            <option value="Mexicaine">🇲🇽 Mexicaine</option>
+            <option value="Méditerranéenne">🫒 Méditerranéenne</option>
+            <option value="Indienne">🇮🇳 Indienne</option>
+            <option value="Américaine">🇺🇸 Américaine</option>
+            <option value="Moyen-Orient">🧆 Moyen-Orient</option>
+            <option value="Classique">🍟 Classiques & Belge</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>⏱️ Durée max</label>
+          <select id="cat-time" onchange="catPage=0;renderCatalog()">
+            <option value="999">Peu importe</option>
+            <option value="15">≤ 15 min</option>
+            <option value="30">≤ 30 min</option>
+            <option value="45">≤ 45 min</option>
+            <option value="60">≤ 1 heure</option>
+          </select>
+        </div>
+      </div>
+      <!-- Filters row 2 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>🥗 Type de repas</label>
+          <select id="cat-meal" onchange="catPage=0;renderCatalog()">
+            <option value="">Tous</option>
+            <option value="Dîner">Dîner</option>
+            <option value="Souper">Souper</option>
+            <option value="Goûter">Goûter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>💰 Budget</label>
+          <select id="cat-budget" onchange="catPage=0;renderCatalog()">
+            <option value="999">Peu importe</option>
+            <option value="1">€ Économique</option>
+            <option value="2">€€ Modéré</option>
+            <option value="3">€€€ Confort</option>
+          </select>
+        </div>
+      </div>
+      <!-- Filters row 3 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>🥩 Catégorie</label>
+          <select id="cat-tag" onchange="catPage=0;renderCatalog()">
+            <option value="">Toutes</option>
+            <option value="viande">🥩 Viande</option>
+            <option value="poisson">🐟 Poisson</option>
+            <option value="végétarien">🥬 Végétarien</option>
+            <option value="vegan">🌱 Végan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>❤️ Mon avis</label>
+          <select id="cat-pref" onchange="catPage=0;renderCatalog()">
+            <option value="">Toutes</option>
+            <option value="liked">❤️ Aimées</option>
+            <option value="disliked">👎 Non aimées</option>
+            <option value="unrated">⬜ Non notées</option>
+          </select>
+        </div>
+      </div>
+      <!-- Ingredient search -->
+      <div class="form-group">
+        <label>🥕 Contient l'ingrédient</label>
+        <input type="text" id="cat-ingredient" placeholder="Ex: poulet, tomates, riz…" oninput="catPage=0;renderCatalog()">
+      </div>
+      <!-- Sort -->
+      <div class="form-row" style="align-items:flex-end">
+        <div class="form-group" style="margin-bottom:0">
+          <label>↕️ Trier par</label>
+          <select id="cat-sort" onchange="catPage=0;renderCatalog()">
+            <option value="alpha">A → Z</option>
+            <option value="alpha-desc">Z → A</option>
+            <option value="time-asc">Durée croissante</option>
+            <option value="time-desc">Durée décroissante</option>
+            <option value="budget-asc">Budget croissant</option>
+            <option value="budget-desc">Budget décroissant</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <button class="exp-btn" onclick="resetCatalogFilters()" style="width:100%;margin:0;padding:12px 20px;box-sizing:border-box">🔄 Réinitialiser les filtres</button>
+        </div>
+      </div>
+      <div class="catalog-stats" id="cat-stats"></div>
+      <!-- Backup/Restore -->
+      <div class="form-row" style="margin-top:12px">
+        <button class="exp-btn" onclick="exportPrefs()" style="flex:1;box-sizing:border-box">💾 Sauvegarder mes avis</button>
+        <button class="exp-btn" onclick="document.getElementById('import-prefs-file').click()" style="flex:1;box-sizing:border-box">📂 Restaurer une sauvegarde</button>
+        <input type="file" id="import-prefs-file" accept=".json" onchange="importPrefs(event)" style="display:none">
+      </div>
+    </div>
+    <div id="catalog-list"></div>
+    <div class="catalog-pagination" id="cat-pages"></div>
+  </div><!-- end page-catalog -->
+
+  <!-- DISCOVERY PAGE -->
+  <div class="page" id="page-discovery">
+    <div class="discovery-hero">
+      <div class="discovery-date" id="disc-date"></div>
+      <div class="discovery-label">✨ Recette découverte du jour</div>
+    </div>
+
+    <div class="discovery-card" id="disc-card">
+      <div class="disc-cuisine-badge" id="disc-cuisine"></div>
+      <div class="disc-recipe-name" id="disc-name"></div>
+      <div class="disc-recipe-desc" id="disc-desc"></div>
+
+      <div class="disc-meta" id="disc-meta"></div>
+
+      <div class="disc-ingredients">
+        <div class="disc-ing-title">🧾 Ingrédients principaux</div>
+        <div class="disc-ing-list" id="disc-ing"></div>
+      </div>
+
+      <div class="disc-actions">
+        <a id="disc-search-link" href="#" target="_blank" class="disc-btn disc-btn-search">🔍 Voir la recette complète</a>
+        <button id="disc-fav-btn" class="disc-btn disc-btn-fav" onclick="discToggleFav()">❤️ Ajouter aux favoris</button>
+        <button id="disc-menu-btn" class="disc-btn disc-btn-menu" onclick="discAddToMenu()">🗓️ Ajouter au menu</button>
+      </div>
+    </div>
+
+    <div class="discovery-footer">
+      <div class="disc-streak" id="disc-streak"></div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:8px;font-style:italic">Une nouvelle recette vous attend chaque jour 🌅</p>
+    </div>
+  </div><!-- end page-discovery -->
+
+  <!-- GUIDE PAGE -->
+  <div class="page" id="page-guide">
+
+    <div class="section">
+      <div class="section-title"><span>👋</span> Bienvenue</div>
+      <p class="guide-text"><strong>Popote</strong> est un planificateur de repas qui génère automatiquement vos menus à partir d'une base de 547 recettes. Aucun compte n'est nécessaire, et vos préférences sont sauvegardées dans votre navigateur.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>🪄</span> 1. Générer un menu</div>
+      <p class="guide-text">Depuis l'onglet <strong>Planificateur</strong>, configurez vos préférences puis cliquez sur <em>Générer mon menu</em>.</p>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">👤</span><div><strong>Profil</strong> — Nombre de personnes, de jours, budget, et jour de départ. Choisissez un mois pour favoriser les produits de saison, ou "Aucun" pour désactiver ce filtre.</div></div>
+        <div class="guide-step"><span class="guide-num">🥗</span><div><strong>Régime</strong> — Sélectionnez un ou plusieurs régimes (végétarien, végan, sans gluten). L'outil filtre les recettes en conséquence.</div></div>
+        <div class="guide-step"><span class="guide-num">⚠️</span><div><strong>Allergies</strong> — Tapez vos allergies (ex: "lactose", "arachides") et appuyez sur Entrée. Les recettes contenant ces ingrédients seront exclues.</div></div>
+        <div class="guide-step"><span class="guide-num">🥕</span><div><strong>Ingrédients disponibles</strong> — Indiquez ce que vous avez déjà (ex: "poulet", "riz"). L'outil priorisera les recettes utilisant ces ingrédients.</div></div>
+        <div class="guide-step"><span class="guide-num">✨</span><div><strong>Cuisines & repas</strong> — Cochez les cuisines souhaitées (ou laissez tout décoché pour toutes les inclure). Choisissez les types de repas : dîner, souper et/ou goûter.</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>📅</span> 2. Consulter et modifier le menu</div>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">📂</span><div><strong>Ouvrir un jour</strong> — Cliquez sur la barre d'un jour pour déplier ou replier ses repas.</div></div>
+        <div class="guide-step"><span class="guide-num">🔄</span><div><strong>Changer un repas</strong> — Survolez un repas et cliquez sur le bouton 🔄 en haut à droite. L'outil propose une recette différente à chaque clic, sans répétition.</div></div>
+        <div class="guide-step"><span class="guide-num">🔍</span><div><strong>Voir la recette</strong> — Cliquez sur "Voir la recette" sous chaque plat pour ouvrir une recherche Google avec les étapes détaillées.</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>🛒</span> 3. Liste de courses</div>
+      <p class="guide-text">La liste de courses est générée automatiquement à partir des ingrédients principaux de chaque recette. Elle est organisée par catégorie (fruits & légumes, protéines, crémerie, épicerie).</p>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">✏️</span><div><strong>Modifier un ingrédient</strong> — Cliquez directement sur le texte d'un ingrédient pour le modifier (ajouter une quantité, une remarque, ou renommer).</div></div>
+        <div class="guide-step"><span class="guide-num">✕</span><div><strong>Supprimer un ingrédient</strong> — Survolez un ingrédient et cliquez sur le bouton ✕ à droite pour le retirer de la liste.</div></div>
+        <div class="guide-step"><span class="guide-num">➕</span><div><strong>Ajouter un ingrédient</strong> — Utilisez le champ en haut de la liste pour ajouter des articles manuellement.</div></div>
+        <div class="guide-step"><span class="guide-num">☑️</span><div><strong>Cocher les achats</strong> — Cochez chaque ingrédient au fur et à mesure de vos courses pour suivre votre avancement.</div></div>
+      </div>
+      <p class="guide-text" style="margin-top:12px;font-style:italic;color:var(--muted)">💡 La liste est indicative et basée sur les ingrédients principaux. Consultez les recettes pour les quantités exactes.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>💾</span> 4. Sauvegarder et recharger un menu</div>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">💾</span><div><strong>Sauvegarder</strong> — Après avoir généré et personnalisé votre menu, cliquez sur "Sauvegarder ce menu". Donnez-lui un nom (ex: "Semaine du 7 avril") et il sera conservé dans votre navigateur.</div></div>
+        <div class="guide-step"><span class="guide-num">📂</span><div><strong>Recharger</strong> — Vos menus sauvegardés apparaissent sous les boutons d'action. Cliquez sur 📂 pour recharger un ancien menu.</div></div>
+        <div class="guide-step"><span class="guide-num">🗑️</span><div><strong>Supprimer</strong> — Cliquez sur 🗑️ pour supprimer un menu dont vous n'avez plus besoin. Maximum 20 menus conservés.</div></div>
+        <div class="guide-step"><span class="guide-num">📋</span><div><strong>Copier en texte</strong> — Cliquez sur "Copier en texte" pour copier le menu complet et la liste de courses dans votre presse-papiers (pratique pour l'envoyer par message).</div></div>
+        <div class="guide-step"><span class="guide-num">📥</span><div><strong>Exporter / Importer les menus</strong> — Téléchargez tous vos menus sauvegardés dans un fichier JSON pour les conserver en dehors du navigateur. Réimportez-les à tout moment pour les retrouver, même après un changement d'appareil.</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>📖</span> 5. Le catalogue de recettes</div>
+      <p class="guide-text">L'onglet <strong>Catalogue</strong> vous donne accès aux 547 recettes avec des filtres avancés.</p>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">🔍</span><div><strong>Rechercher</strong> — Tapez un nom de recette, un ingrédient ou un mot-clé dans le champ de recherche libre.</div></div>
+        <div class="guide-step"><span class="guide-num">🎛️</span><div><strong>Filtrer</strong> — Combinez jusqu'à 8 filtres : cuisine, durée, type de repas, budget, catégorie (viande/poisson/végétarien/végan), ingrédient spécifique, et avis personnel.</div></div>
+        <div class="guide-step"><span class="guide-num">↕️</span><div><strong>Trier</strong> — Triez par nom, durée ou budget, dans les deux sens.</div></div>
+        <div class="guide-step"><span class="guide-num">🗓️</span><div><strong>Ajouter au menu</strong> — Cliquez sur 🗓️ pour ajouter directement une recette dans votre menu de la semaine actif. Choisissez le jour et le type de repas, puis confirmez. La recette apparaîtra immédiatement dans le planificateur.</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>❤️</span> 6. Favoris et exclusions</div>
+      <p class="guide-text">Le système de préférences influence directement la génération des menus.</p>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">❤️</span><div><strong>J'aime</strong> — Dans le catalogue, cliquez sur ❤️ pour marquer une recette comme favorite. Activez ensuite "❤️ Mes favoris" dans le planificateur pour générer un menu uniquement à partir de vos recettes préférées.</div></div>
+        <div class="guide-step"><span class="guide-num">👎</span><div><strong>Je n'aime pas</strong> — Cliquez sur 👎 pour exclure une recette. Elle n'apparaîtra plus jamais dans vos menus, quel que soit le filtre actif.</div></div>
+        <div class="guide-step"><span class="guide-num">💾</span><div><strong>Sauvegarder ses avis</strong> — Dans le catalogue, utilisez "Sauvegarder mes avis" pour télécharger un fichier JSON de vos préférences. Utilisez "Restaurer une sauvegarde" pour les réimporter (utile si vous changez de navigateur ou d'appareil).</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>📱</span> 7. Utilisation sur smartphone</div>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-num">🍎</span><div><strong>iPhone / iPad</strong> — Ouvrez l'outil dans Safari, puis appuyez sur le bouton de partage → "Sur l'écran d'accueil". L'app s'ouvrira comme une application native en plein écran.</div></div>
+        <div class="guide-step"><span class="guide-num">🤖</span><div><strong>Android</strong> — Ouvrez dans Chrome, puis appuyez sur le menu ⋮ → "Ajouter à l'écran d'accueil".</div></div>
+        <div class="guide-step"><span class="guide-num">💡</span><div><strong>Astuce</strong> — Ouvrez l'outil au moins une fois par semaine pour éviter que le navigateur ne purge vos données. Pensez à sauvegarder vos avis de temps en temps via le bouton dédié dans le catalogue.</div></div>
+      </div>
+    </div>
+
+    <div class="section" style="text-align:center">
+      <p class="guide-text">🍽️ <strong>Bon appétit et bonne planification !</strong></p>
+      <p class="guide-text" style="color:var(--muted);margin-top:8px">547 recettes · 9 cuisines · Données stockées localement</p>
+      <button class="gen-btn" onclick="showPage('planner',document.querySelectorAll('.nav-btn')[0])" style="margin-top:16px;max-width:300px;margin-left:auto;margin-right:auto">🪄 Commencer à planifier</button>
+    </div>
+
+  </div><!-- end page-guide -->
+
+</div>
+
+<!-- Add to Menu Modal -->
+<div id="add-menu-modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeAddToMenu()">
+  <div class="modal-box">
+    <div class="modal-title">🗓️ Ajouter au planificateur</div>
+    <div class="modal-recipe-name" id="modal-recipe-name"></div>
+    <div id="modal-no-menu" class="modal-no-menu" style="display:none">
+      Aucun menu actif. <a onclick="closeAddToMenu();showPage('planner',document.querySelectorAll('.nav-btn')[0])">Générez d'abord un menu</a> dans le Planificateur.
+    </div>
+    <div id="modal-selectors">
+      <div class="modal-field">
+        <label>Jour</label>
+        <select id="modal-day"></select>
+      </div>
+      <div class="modal-field">
+        <label>Type de repas</label>
+        <select id="modal-meal-type">
+          <option value="Dîner">🌅 Dîner</option>
+          <option value="Souper">🌙 Souper</option>
+          <option value="Goûter">☕ Goûter</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeAddToMenu()">Annuler</button>
+      <button class="modal-btn confirm" id="modal-confirm-btn" onclick="confirmAddToMenu()">Ajouter au menu</button>
+    </div>
+  </div>
+</div>
+
