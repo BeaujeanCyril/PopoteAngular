@@ -40,33 +40,56 @@ import { ShoppingService } from '../../services/shopping.service';
         </div>
       </div>
 
-      <!-- Profile -->
+      <!-- Personnes -->
+      <div class="form-group">
+        <label>\uD83D\uDC65 Personnes</label>
+        <div class="pills">
+          @for (n of [1,2,3,4,5,6,7,8]; track n) {
+            <div class="pill">
+              <input type="radio" [id]="'ppl-'+n" name="people" [checked]="people === n" (change)="people = n">
+              <label [for]="'ppl-'+n">{{ n }}</label>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Jours -->
+      <div class="form-group">
+        <label>\uD83D\uDCC5 Jours</label>
+        <div class="pills">
+          @for (n of [3,4,5,6,7]; track n) {
+            <div class="pill">
+              <input type="radio" [id]="'days-'+n" name="days" [checked]="days === n" (change)="days = n">
+              <label [for]="'days-'+n">{{ n }}j</label>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Budget -->
+      <div class="form-group">
+        <label>\uD83D\uDCB0 Budget</label>
+        <div class="pills">
+          <div class="pill">
+            <input type="radio" id="bud-1" name="budget" [checked]="maxBudget === 1" (change)="maxBudget = 1">
+            <label for="bud-1">\uD83D\uDCB0</label>
+          </div>
+          <div class="pill">
+            <input type="radio" id="bud-2" name="budget" [checked]="maxBudget === 2" (change)="maxBudget = 2">
+            <label for="bud-2">\uD83D\uDCB0\uD83D\uDCB0</label>
+          </div>
+          <div class="pill">
+            <input type="radio" id="bud-3" name="budget" [checked]="maxBudget === 3" (change)="maxBudget = 3">
+            <label for="bud-3">\uD83D\uDCB0\uD83D\uDCB0\uD83D\uDCB0</label>
+          </div>
+          <div class="pill">
+            <input type="radio" id="bud-all" name="budget" [checked]="maxBudget === 999" (change)="maxBudget = 999">
+            <label for="bud-all">Tous</label>
+          </div>
+        </div>
+      </div>
+
       <div class="form-row">
-        <div class="form-group">
-          <label>\uD83D\uDC65 Personnes</label>
-          <div class="num-ctrl">
-            <button class="num-btn" (click)="people = Math.max(1, people - 1)">-</button>
-            <span class="num-val">{{ people }}</span>
-            <button class="num-btn" (click)="people = people + 1">+</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>\uD83D\uDCC5 Jours</label>
-          <div class="num-ctrl">
-            <button class="num-btn" (click)="days = Math.max(1, days - 1)">-</button>
-            <span class="num-val">{{ days }}</span>
-            <button class="num-btn" (click)="days = Math.min(7, days + 1)">+</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>\uD83D\uDCB0 Budget</label>
-          <select [(ngModel)]="maxBudget">
-            <option [ngValue]="1">\uD83D\uDCB0 \u00c9conomique</option>
-            <option [ngValue]="2">\uD83D\uDCB0\uD83D\uDCB0 Mod\u00e9r\u00e9</option>
-            <option [ngValue]="3">\uD83D\uDCB0\uD83D\uDCB0\uD83D\uDCB0 Confort</option>
-            <option [ngValue]="999">Tous</option>
-          </select>
-        </div>
         <div class="form-group">
           <label>\uD83D\uDCC6 Jour de d\u00e9part</label>
           <select [(ngModel)]="startDay">
@@ -111,26 +134,26 @@ import { ShoppingService } from '../../services/shopping.service';
       <!-- Allergies -->
       <div class="form-group">
         <label>\u26A0\uFE0F Allergies / intol\u00e9rances</label>
-        <div class="tag-box">
-          @for (a of allergies; track a) {
-            <span class="tag allergen">{{ a }} <span (click)="removeAllergy(a)" style="cursor:pointer">\u00d7</span></span>
+        <div class="checks">
+          @for (al of allergenOptions; track al; let i = $index) {
+            <div class="chk">
+              <input type="checkbox" [id]="'al-'+i" [checked]="allergies.includes(al)" (change)="toggleAllergy(al)">
+              <label [for]="'al-'+i">{{ al }}</label>
+            </div>
           }
-          <input class="tag-in" type="text" [(ngModel)]="allergyInput" (keydown.enter)="addAllergy()" placeholder="Ajouter une allergie...">
         </div>
-        <p class="hint">Tapez puis Entr\u00e9e pour ajouter</p>
       </div>
 
-      <!-- Available ingredients -->
-      <div class="form-group">
-        <label>\uD83E\uDD55 Ingr\u00e9dients disponibles</label>
-        <div class="tag-box">
-          @for (ing of availableIngredients; track ing) {
-            <span class="tag ingredient">{{ ing }} <span (click)="removeIngredient(ing)" style="cursor:pointer">\u00d7</span></span>
-          }
-          <input class="tag-in" type="text" [(ngModel)]="ingredientInput" (keydown.enter)="addIngredient()" placeholder="Ajouter un ingr\u00e9dient...">
+      <!-- Use stock -->
+      @if (boutiqueLinked) {
+        <div class="form-group">
+          <div class="chk">
+            <input type="checkbox" id="use-stock" [checked]="useStock" (change)="useStock = !useStock">
+            <label for="use-stock">\uD83D\uDED2 Utiliser ce que j'ai en stock ({{ stockItems.length }} articles)</label>
+          </div>
+          <p class="hint">Priorise les recettes avec vos ingr\u00e9dients Shopping</p>
         </div>
-        <p class="hint">Les recettes utilisant ces ingr\u00e9dients seront priori\u00e9es</p>
-      </div>
+      }
 
       <!-- Cuisines -->
       <div class="form-group">
@@ -285,6 +308,11 @@ export class PlannerComponent implements OnInit, OnDestroy {
   readonly cuisinesList = CUISINES_LIST;
   readonly dietOptions = ['Omnivore', 'V\u00e9g\u00e9tarien', 'V\u00e9gan', 'Sans gluten'];
   readonly mealOptions = ['D\u00eener', 'Souper', 'Go\u00fbter'];
+  readonly allergenOptions = [
+    'Lactose', 'Gluten', '\u0152ufs', 'Arachides', 'Fruits \u00e0 coque',
+    'Soja', 'Poisson', 'Crustac\u00e9s', 'Mollusques', 'C\u00e9leri',
+    'Moutarde', 'S\u00e9same', 'Lupin', 'Sulfites', 'Porc'
+  ];
   readonly Math = Math;
 
   // Profile settings
@@ -299,13 +327,11 @@ export class PlannerComponent implements OnInit, OnDestroy {
   // Preferences
   diets: string[] = ['Omnivore'];
   allergies: string[] = [];
-  availableIngredients: string[] = [];
   cuisines: string[] = [];
   meals: string[] = ['D\u00eener', 'Souper'];
 
   // Inputs
-  allergyInput = '';
-  ingredientInput = '';
+  useStock = true;
 
   // Shopping integration
   boutiqueCode = '';
@@ -362,29 +388,19 @@ export class PlannerComponent implements OnInit, OnDestroy {
   }
 
   // Allergies
-  addAllergy(): void {
-    const val = this.allergyInput.trim().toLowerCase();
-    if (val && !this.allergies.includes(val)) {
-      this.allergies.push(val);
+  toggleAllergy(al: string): void {
+    const lower = al.toLowerCase();
+    const idx = this.allergies.indexOf(lower);
+    if (idx >= 0) {
+      this.allergies.splice(idx, 1);
+    } else {
+      this.allergies.push(lower);
     }
-    this.allergyInput = '';
   }
 
-  removeAllergy(a: string): void {
-    this.allergies = this.allergies.filter(x => x !== a);
-  }
-
-  // Ingredients
-  addIngredient(): void {
-    const val = this.ingredientInput.trim().toLowerCase();
-    if (val && !this.availableIngredients.includes(val)) {
-      this.availableIngredients.push(val);
-    }
-    this.ingredientInput = '';
-  }
-
-  removeIngredient(ing: string): void {
-    this.availableIngredients = this.availableIngredients.filter(x => x !== ing);
+  // Available ingredients (from stock)
+  private getAvailableIngredients(): string[] {
+    return this.useStock ? this.stockNames : [];
   }
 
   // Cuisines
@@ -498,7 +514,7 @@ export class PlannerComponent implements OnInit, OnDestroy {
   generateMenu(): void {
     this.generating = true;
     this.recipeService.allergies = this.allergies;
-    this.recipeService.availableIngredients = [...this.availableIngredients, ...this.stockNames];
+    this.recipeService.availableIngredients = this.getAvailableIngredients();
 
     const cfg = {
       diets: this.diets,
@@ -529,7 +545,7 @@ export class PlannerComponent implements OnInit, OnDestroy {
       jours.push({ jour: dayName, repas });
     }
 
-    const liste_courses = this.recipeService.buildShoppingList(jours, this.availableIngredients);
+    const liste_courses = this.recipeService.buildShoppingList(jours, this.getAvailableIngredients());
 
     this.menuData = { jours, liste_courses };
     this.expandedDays = new Set(jours.map(j => j.jour));
@@ -540,7 +556,7 @@ export class PlannerComponent implements OnInit, OnDestroy {
   refreshMeal(day: DayMenu, meal: any): void {
     if (!this.menuData) return;
     this.recipeService.allergies = this.allergies;
-    this.recipeService.availableIngredients = [...this.availableIngredients, ...this.stockNames];
+    this.recipeService.availableIngredients = this.getAvailableIngredients();
 
     const cfg = {
       diets: this.diets,
@@ -560,7 +576,7 @@ export class PlannerComponent implements OnInit, OnDestroy {
       const idx = day.repas.indexOf(meal);
       if (idx >= 0) {
         day.repas[idx] = newMeal;
-        this.menuData.liste_courses = this.recipeService.buildShoppingList(this.menuData.jours, this.availableIngredients);
+        this.menuData.liste_courses = this.recipeService.buildShoppingList(this.menuData.jours, this.getAvailableIngredients());
       }
     }
   }
@@ -569,7 +585,7 @@ export class PlannerComponent implements OnInit, OnDestroy {
   deleteMeal(day: DayMenu, meal: any): void {
     if (!this.menuData) return;
     day.repas = day.repas.filter(r => r !== meal);
-    this.menuData.liste_courses = this.recipeService.buildShoppingList(this.menuData.jours, this.availableIngredients);
+    this.menuData.liste_courses = this.recipeService.buildShoppingList(this.menuData.jours, this.getAvailableIngredients());
   }
 
   getGoogleLink(name: string): string {
