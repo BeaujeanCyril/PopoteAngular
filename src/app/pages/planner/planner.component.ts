@@ -17,28 +17,12 @@ import { ShoppingService } from '../../services/shopping.service';
     <section class="section">
       <h2 class="section-title">\uD83E\uDE84 Planificateur de menus</h2>
 
-      <!-- Shopping link -->
-      <div class="section">
-        <div class="section-title"><span>\uD83D\uDED2</span> Lien Shopping</div>
-        <p class="hint" style="margin-bottom: 12px">Connectez votre boutique Shopping pour voir les ingrédients déjà en stock.</p>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Code boutique Shopping</label>
-            <div style="display:flex;gap:8px">
-              <input type="text" [(ngModel)]="boutiqueCode" placeholder="Code PIN 6 chiffres" maxlength="6" style="flex:1">
-              <button class="gen-btn" style="width:auto;padding:12px 20px;font-size:.9rem" (click)="linkBoutique()">
-                {{ boutiqueLinked ? '\u2705 Connecté' : '\uD83D\uDD17 Connecter' }}
-              </button>
-              <button *ngIf="boutiqueLinked" class="gen-btn" style="width:auto;padding:12px 20px;font-size:.9rem;background:linear-gradient(135deg,#e74c3c,#c0392b)" (click)="unlinkBoutique()">
-                \u2715
-              </button>
-            </div>
-          </div>
+      <!-- Shopping status -->
+      @if (shoppingLinked) {
+        <div class="hint" style="color:var(--green);margin-bottom:12px">
+          \uD83D\uDED2 Connect\u00e9 \u00e0 Shopping ({{ stockItems.length }} articles en stock)
         </div>
-        <div *ngIf="stockItems.length > 0" class="hint" style="color:var(--green)">
-          \u2705 {{ stockItems.length }} articles en stock dans votre boutique
-        </div>
-      </div>
+      }
 
       <!-- Personnes -->
       <div class="form-group">
@@ -145,7 +129,7 @@ import { ShoppingService } from '../../services/shopping.service';
       </div>
 
       <!-- Use stock -->
-      @if (boutiqueLinked) {
+      @if (shoppingLinked) {
         <div class="form-group">
           <div class="chk">
             <input type="checkbox" id="use-stock" [checked]="useStock" (change)="useStock = !useStock">
@@ -250,7 +234,7 @@ import { ShoppingService } from '../../services/shopping.service';
                       <span style="flex:1">{{ item }}</span>
                       @if (isInStock(item)) {
                         <span style="color:var(--green);font-size:.82rem;font-weight:500;background:var(--green-light);padding:2px 8px;border-radius:12px">\uD83C\uDFEA En stock ({{ getStockMagasin(item) }})</span>
-                      } @else if (boutiqueLinked) {
+                      } @else if (shoppingLinked) {
                         @if (addingItem === item) {
                           <select [(ngModel)]="selectedMagasinId" style="padding:4px 8px;border-radius:8px;border:1px solid var(--border);font-size:.82rem">
                             @for (m of magasins; track m.id) {
@@ -334,8 +318,7 @@ export class PlannerComponent implements OnInit, OnDestroy {
   useStock = true;
 
   // Shopping integration
-  boutiqueCode = '';
-  boutiqueLinked = false;
+  shoppingLinked = false;
   stockItems: StockItem[] = [];
   stockNames: string[] = [];
   magasins: Magasin[] = [];
@@ -358,16 +341,14 @@ export class PlannerComponent implements OnInit, OnDestroy {
       this.cdr.detectChanges();
     });
 
-    // Auto-connect if code passed via URL (?code=XXXXXX from portal)
-    const urlCode = this.route.snapshot.queryParamMap.get('code');
-    if (urlCode && urlCode.length === 6) {
-      this.boutiqueCode = urlCode;
-      this.shoppingService.setBoutiqueCode(urlCode);
+    // Auto-connect if userId passed via URL (?userId=XXX from portal)
+    const urlUserId = this.route.snapshot.queryParamMap.get('userId');
+    if (urlUserId) {
+      this.shoppingService.setUserId(urlUserId);
       this.loadStock();
     } else {
-      const code = this.shoppingService.getBoutiqueCode();
-      if (code) {
-        this.boutiqueCode = code;
+      const userId = this.shoppingService.getUserId();
+      if (userId) {
         this.loadStock();
       }
     }
@@ -439,19 +420,6 @@ export class PlannerComponent implements OnInit, OnDestroy {
   }
 
   // Shopping integration
-  linkBoutique(): void {
-    if (!this.boutiqueCode) return;
-    this.shoppingService.setBoutiqueCode(this.boutiqueCode);
-    this.loadStock();
-  }
-
-  unlinkBoutique(): void {
-    this.shoppingService.clearBoutiqueCode();
-    this.boutiqueCode = '';
-    this.boutiqueLinked = false;
-    this.stockItems = [];
-    this.stockNames = [];
-  }
 
   isInStock(item: string): boolean {
     const l = item.toLowerCase();
@@ -491,13 +459,13 @@ export class PlannerComponent implements OnInit, OnDestroy {
       next: (items) => {
         this.stockItems = items;
         this.stockNames = items.map(i => i.name.toLowerCase());
-        this.boutiqueLinked = true;
+        this.shoppingLinked = true;
         this.cdr.detectChanges();
       },
       error: () => {
         this.stockItems = [];
         this.stockNames = [];
-        this.boutiqueLinked = false;
+        this.shoppingLinked = false;
         this.cdr.detectChanges();
       }
     });
